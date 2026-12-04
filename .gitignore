@@ -1,0 +1,37 @@
+# 状态与凭据
+*.json
+!package.json
+multiline-ultra-report/
+*state*.json
+*token*
+!tool/state.example.json
+
+# 运行时产物
+.venv/
+.venv16/
+.runtime/
+__pycache__/
+*.pyc
+*.log
+
+# 第三方二进制 / 样本（不随仓库分发）
+*.apk
+*.dex
+*.so
+*.xz
+modules/
+
+# 本地环境记录
+_env.local.bat
+*.bat.bak
+
+# 数据库副本
+*.db
+*.sqlite
+*.sqlite3
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

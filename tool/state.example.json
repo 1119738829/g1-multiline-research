@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "latest_token": "<PURCHASE_TOKEN>",
+  "products": ["g1.30gb", "g1.workspace_addon"],
+  "offer_tokens": {
+    "g1.30gb": "<OFFER_TOKEN_BASE>",
+    "g1.workspace_addon": "<OFFER_TOKEN_ADDON>"
+  },
+  "last_stage": "initial",
+  "history": [
+    {
+      "stage": "initial",
+      "purchaseToken": "<PURCHASE_TOKEN>",
+      "products": ["g1.30gb", "g1.workspace_addon"],
+      "purchaseTime": 0
+    }
+  ]
+}

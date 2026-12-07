@@ -24,7 +24,7 @@
 | --- | --- |
 | [docs/RUNBOOK.md](docs/RUNBOOK.md) | 操作手册：环境自检 → 资格闸门 → 三阶段下单 → 权益验证 → 故障处理 |
 | [docs/PITFALLS.md](docs/PITFALLS.md) | 踩坑清单：现象 / 根因 / 处理 |
-| [docs/V2-TWO-STEP.md](docs/V2-TWO-STEP.md) | 第二版两步法实测记录：锚点 + 整单 mode=5，含成功率与被反薅提示 |
+| [docs/V2-TWO-STEP.md](docs/V2-TWO-STEP.md) | 第二版两步法实测记录：锚点 + 整单 `mode=5`。**成功率约八成，剩下两成可能「被反薅」——钱扣了权益没给，自己评估再上** |
 | [tool/](tool/) | Windows 控制台工具：菜单 / 单步注入 / 自检 / 状态同步 / 稳定验证 |
 | [scripts/selfcheck.sh](scripts/selfcheck.sh) | 环境自检命令集 |
 

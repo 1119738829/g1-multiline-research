@@ -332,41 +332,20 @@ Google One 的会员等级按订阅的**基础项**判定：
 - 原因：付款方式被拒，真机上抓到过 `OR_CCREU_02`
 - 处理：先看卡状态，别继续换号试
 
-### 8.3 华为真机上 frida 附加被拒
-- 现象：`frida.PermissionDeniedError: unable to access process with pid …`
-- 原因：不是 SELinux，是 HISEC（`/vendor/bin/hisecd`）在拦 ptrace，日志里有 `HISEC: ptrace: record updated`
-- 处理：Magisk 模块，在 `post-fs-data` 阶段把 `/vendor/bin/hisecd` bind 成空文件，重启后服务起不来。恢复就删模块目录再重启
-- 附带：`setenforce 0` 在 EMUI 上直接报 Invalid argument，别在这浪费时间
-
-### 8.4 Play 本地库 0 条是正常的
+### 8.3 Play 本地库 0 条是正常的
 - 现象：`library.db` 里查不到任何 `g1.*`
 - 原因：订阅记录在服务端，本地只在购买瞬间写
 - 处理：看 Google One 首页，别拿本地库判断
 
-### 8.5 HeroSMS 取号必须带 maxPrice
-- 现象：库存显示十几万，`getNumber` 一直 `NO_NUMBERS`
-- 原因：`service=go` 不带 `maxPrice` 不派号
-- 处理：请求加 `maxPrice`（如 0.15）
-
-### 8.6 国家下拉别去点
-- 现象：键盘选不动，选项 rect 全是 0
-- 原因：那是 MDC 组件，不是原生 `<select>`
-- 处理：号码框直接填 `+44xxxxxxxxxx`，Google 自己识别
-
-### 8.7 验证码框的 id 和输入方式
-- 现象：填了码，页面一直提示 `Enter a code`
-- 原因：写进了隐藏的 `identifierId`，而且 JS setter 改 `value` 不生效
-- 处理：目标是 `#idvAnyPhonePin`，用真实按键事件（CDP `Input.dispatchKeyEvent`）
-
-### 8.8 15 / 18 个月档，两种说法
+### 8.4 15 / 18 个月档，两种说法
 - 有教程说这两档会让整单失败，这版把 18 个月留在车里没出问题
 - 结论：跟替换模式有关，别照抄，自己拿小号测
 
-### 8.9 真机上的 frida 端口要 forward
+### 8.5 frida 端口要 forward
 - 现象：工具死连 `127.0.0.1:27042`，真机永远超时
 - 处理：`adb forward tcp:27042 tcp:27042`；另外工具自己起服务时没走 `su`，跑成 `shell` 用户，attach 一样被拒，要用 root 起好再让工具复用
 
-### 8.10 `dumpsys account` 可能拿到打码账号名
+### 8.6 `dumpsys account` 可能拿到打码账号名
 - 现象：`Account {name=XXXXXXXXX`
 - 原因：部分 ROM 会脱敏
 - 处理：账号匹配用 Play 自己的账号态，别指望 dumpsys
